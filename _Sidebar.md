@@ -8,3 +8,9 @@
   - [Swift Package Manager](https://github.com/SilenceLove/HXPHPicker/wiki/%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E#swift-package-manager)
   - [CocoaPods](https://github.com/SilenceLove/HXPHPicker/wiki/%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E#cocoapods)
   - [Carthage](https://github.com/SilenceLove/HXPHPicker/wiki/%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E#carthage)
+
+
+## 交流
+
+- [Issue](https://github.com/SilenceLove/HXPHPicker/issues)
+- [Pull Request](https://github.com/SilenceLove/HXPHPicker/pulls)
