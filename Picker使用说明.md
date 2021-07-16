@@ -67,7 +67,7 @@ func pickerController(didCancel pickerController: PhotoPickerController) {
 ///     可以在下次进入选择时赋值给localCameraAssetArray，列表则会显示
 func pickerController(_ pickerController: PhotoPickerController,
                       didDismissComplete localCameraAssetArray: [PhotoAsset]) {
-    // 如果有本地的相机拍摄的数据，可以在下次使用选择器时继续使用
+    // 如果有本地的相机拍摄的数据，可以在下次跳转选择器时继续使用
     self.localCameraAssetArray = localCameraAssetArray
     
     // 下次跳转选择器时
@@ -151,7 +151,8 @@ func pickerController(_ pickerController: PhotoPickerController,
 /// 是否能够推出相机界面，点击相机cell时调用
 /// 可以跳转其他相机界面然后调用 addedCameraPhotoAsset
 func pickerController(shouldPresentCamera pickerController: PhotoPickerController) -> Bool {
-    // 使用你的相机界面 
+    // 推出你的相机界面
+    pickerController.present(camerController, animated: true, completion: nil)
     // 当你的相机拍摄完成之后调用 pickerController.addedCameraPhotoAsset()
     {
         // 本地图片 
@@ -180,8 +181,10 @@ func pickerController(_ pickerController: PhotoPickerController,
     switch photoAsset.mediaType {
     case .photo:
         // 使用你自己的照片编辑器
+        pickerController.present(editorController, animated: true, completion: nil)
     case .video:
         // 使用你自己的视频编辑器
+        pickerController.present(editorController, animated: true, completion: nil)
     }
     // 当你自己的编辑器编辑完成之后调用 pickerController.addedCameraPhotoAsset()
     {
