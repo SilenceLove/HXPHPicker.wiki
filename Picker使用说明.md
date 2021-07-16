@@ -1,24 +1,22 @@
-# Picker 使用说明
-
 本节我们将会详细介绍 `Picker` 中每个配置项的作用，以及一些公开方法。
 
 
 
 ## 目录
 
-- [调用/回调说明]()
-  - [完成/取消选择]()
-  - [选择逻辑]()
-  - [替换相机]()
-  - [替换编辑器]()
-  - [替换视频编辑器的配乐界面]()
-  - [配置视频编辑器的配乐列表数据]()
-  - [预览界面]()
-  - [单独预览时的自定义转场动画]()
-  - [控制器的生命周期]()
-- [配置项说明]()
-- [公开方法]()
-  - [获取原始图片/视频]()
+- [调用/回调说明](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E8%B0%83%E7%94%A8%E5%9B%9E%E8%B0%83%E8%AF%B4%E6%98%8E)
+  - [完成/取消选择](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E5%AE%8C%E6%88%90%E5%8F%96%E6%B6%88%E9%80%89%E6%8B%A9)
+  - [选择逻辑](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E9%80%89%E6%8B%A9%E9%80%BB%E8%BE%91)
+  - [替换相机](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E6%9B%BF%E6%8D%A2%E7%9B%B8%E6%9C%BA)
+  - [替换编辑器](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E6%9B%BF%E6%8D%A2%E7%BC%96%E8%BE%91%E5%99%A8)
+  - [替换视频编辑器的配乐界面](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E6%9B%BF%E6%8D%A2%E8%A7%86%E9%A2%91%E7%BC%96%E8%BE%91%E5%99%A8%E7%9A%84%E9%85%8D%E4%B9%90%E7%95%8C%E9%9D%A2)
+  - [配置视频编辑器的配乐列表数据](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E9%85%8D%E7%BD%AE%E8%A7%86%E9%A2%91%E7%BC%96%E8%BE%91%E5%99%A8%E7%9A%84%E9%85%8D%E4%B9%90%E5%88%97%E8%A1%A8%E6%95%B0%E6%8D%AE)
+  - [预览界面](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E9%A2%84%E8%A7%88%E7%95%8C%E9%9D%A2)
+  - [单独预览时的自定义转场动画](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E5%8D%95%E7%8B%AC%E9%A2%84%E8%A7%88%E6%97%B6%E7%9A%84%E8%87%AA%E5%AE%9A%E4%B9%89%E8%BD%AC%E5%9C%BA%E5%8A%A8%E7%94%BB)
+  - [控制器的生命周期](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E6%8E%A7%E5%88%B6%E5%99%A8%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F)
+- [配置项说明](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E9%85%8D%E7%BD%AE%E9%A1%B9%E8%AF%B4%E6%98%8E)
+- [公开方法](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E5%85%AC%E5%BC%80%E6%96%B9%E6%B3%95)
+  - [获取原始图片/视频](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E8%8E%B7%E5%8F%96%E5%8E%9F%E5%A7%8B%E5%9B%BE%E7%89%87%E8%A7%86%E9%A2%91)
 
 
 ## 调用/回调说明
@@ -426,7 +424,7 @@ func pickerController(_ pickerController: PhotoPickerController,
 
 ### PickerConfiguration
 
-##### SelectOptions
+#### SelectOptions
 `selectOptions` 是可选择资源的类型，默认为 `[.photo, .video]`
 
 ```swift
@@ -450,7 +448,7 @@ struct PickerAssetOptions: OptionSet {
 
 当设置资源类型为 `Photo + Live Photo` 时，`Live Photo` 类型的资源长按可以播放视频并拥有特定标识。
 
-##### SelectMode
+#### SelectMode
 
 `selectMode`是资源选择模式，默认为`.multiple`
 
@@ -463,7 +461,7 @@ enum PickerSelectMode: Int {
 }
 ```
 
-##### AlbumShowMode
+#### AlbumShowMode
 
 `albumShowMode`是相册展现方式，默认为`.normal`
 
@@ -476,7 +474,7 @@ enum AlbumShowMode: Int {
 }
 ```
 
-##### SelectionTapAction
+#### SelectionTapAction
 
 `photoSelectionTapAction`是在资源列表点击照片资源后的动作，默认为 `.preview`
 
@@ -499,19 +497,19 @@ enum SelectionTapAction: Equatable {
 
 当设置为 `openEditor` 时，点击会直接打开编辑器。
 
-##### AllowSelectedTogether
+#### AllowSelectedTogether
 
 `allowSelectedTogether`是否允许照片和视频可以一起选择，默认`true`
 
-##### CreationDate
+#### CreationDate
 
 `creationDate`获取资源列表时是否按创建时间排序，默认`false`
 
-##### ReverseOrder
+#### ReverseOrder
 
 `reverseOrder`获取资源列表后是否按倒序展示，默认`false`
 
-##### SelectedCount
+#### SelectedCount
 
 `maximumSelectedCount`最多可以选择的资源数，如果为0则不限制，默认`9`
 
@@ -519,7 +517,7 @@ enum SelectionTapAction: Equatable {
 
 `maximumSelectedVideoCount`最多可以选择的资源数，如果为0则不限制，默认`0`
 
-##### EditorOptions
+#### EditorOptions
 
 `editorOptions`是可编辑资源的类型，默认为 `[.photo, .video]`
 
@@ -540,23 +538,23 @@ struct PickerAssetOptions: OptionSet {
 
 **注意：** 当设置为`[]`不能编辑时，预览界面左下角也会出现编辑按钮，只是不可点击。如果想要隐藏编辑按钮需要设置`.previewView.bottomView.editButtonHidden = true`
 
-##### AlbumList
+#### AlbumList
 
 `albumList`是相册列表界面的配置项，类型为`AlbumListConfiguration`
 
-##### PhotoList
+#### PhotoList
 
 `photoList`是照片列表界面的配置项，类型为`PhotoListConfiguration`
 
-##### PreviewView
+#### PreviewView
 
 `previewView`是预览界面的配置项，类型为`PreviewViewConfiguration`
 
-##### NotAuthorized
+#### NotAuthorized
 
 `notAuthorized`是未授权界面的配置项，类型为`NotAuthorizedConfiguration`
 
-##### Editor
+#### Editor
 
 `photoEditor`是`Editor`模块的照片编辑器配置项
 
@@ -582,7 +580,7 @@ func getURLs(options: Options = .any,
              completionHandler: @escaping ([URL]) -> Void)
 ```
 
-##### Sample Code
+#### Sample Code
 
 ```swift
 func pickerController(_ pickerController: PhotoPickerController, 
@@ -649,7 +647,7 @@ func getNetworkImage(urlType: DonwloadURLType = .original,
 func getNetworkVideoURL(resultHandler: @escaping (URL?, Bool) -> Void)
 ```
 
-##### Sample Code
+#### Sample Code
 
 ```swift
 func pickerController(_ pickerController: PhotoPickerController,
