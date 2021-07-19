@@ -427,7 +427,88 @@ func pickerController(_ pickerController: PhotoPickerController,
 
 ### PickerConfiguration
 
+#### LanguageType
+
+`languageType`是选择器显示的语言类型，默认为`.system`
+
+```swift
+public enum LanguageType: Int {
+    case system = 0             //!< 跟随系统语言
+    case simplifiedChinese = 1  //!< 中文简体
+    case traditionalChinese = 2 //!< 中文繁体
+    case japanese = 3           //!< 日文
+    case korean = 4             //!< 韩文
+    case english = 5            //!< 英文
+    case thai = 6               //!< 泰语
+    case indonesia = 7          //!< 印尼语
+}
+```
+
+#### AppearanceStyle
+
+`appearanceStyle`是选择器外观显示的风格，默认为`.varied`
+
+```swift
+public enum AppearanceStyle: Int {
+    /// 跟随系统变化
+    case varied = 0
+    /// 正常风格，不会跟随系统变化
+    case normal = 1
+    /// 暗黑风格
+    case dark = 2
+}
+```
+
+#### PrefersStatusBarHidden
+
+`prefersStatusBarHidden`是否隐藏状态栏，默认`false`
+
+#### ShouldAutorotate
+
+`shouldAutorotate`是否允许选择自动旋转，默认`true
+
+#### SupportedInterfaceOrientations
+
+`supportedInterfaceOrientations`选择器支持的方向，默认`.all`
+
+```swift
+public struct UIInterfaceOrientationMask : OptionSet {
+
+    public init(rawValue: UInt)
+
+    
+    public static var portrait: UIInterfaceOrientationMask { get }
+
+    public static var landscapeLeft: UIInterfaceOrientationMask { get }
+
+    public static var landscapeRight: UIInterfaceOrientationMask { get }
+
+    public static var portraitUpsideDown: UIInterfaceOrientationMask { get }
+
+    public static var landscape: UIInterfaceOrientationMask { get }
+
+    public static var all: UIInterfaceOrientationMask { get }
+
+    public static var allButUpsideDown: UIInterfaceOrientationMask { get }
+}
+```
+
+#### IndicatorType
+
+`indicatorType`显示加载指示器的类型，默认`.circle`
+
+```swift
+/// 加载指示器类型
+public enum IndicatorType {
+    /// 渐变圆环
+    case circle
+    /// 系统菊花
+    case system
+}
+```
+
 #### SelectOptions
+
 `selectOptions` 是可选择资源的类型，默认为 `[.photo, .video]`
 
 ```swift
@@ -476,6 +557,13 @@ enum AlbumShowMode: Int {
     case popup = 1
 }
 ```
+
+#### AllowSyncICloudWhenSelectPhoto
+
+`allowSyncICloudWhenSelectPhoto`选择照片时，先判断是否在iCloud上。如果在iCloud上会先同步iCloud上的资源
+如果在断网或者系统iCloud出错的情况下:
+为`true`时，选择失败
+为`false`时，获取原始图片会失败
 
 #### SelectionTapAction
 
@@ -576,11 +664,11 @@ struct PickerAssetOptions: OptionSet {
 /// 包括网络图片
 /// - Parameters:
 ///   - options: 获取的类型
-///   - handler: 获取到url的回调 (地址，是否网络资源，对应的位置下标，类型)
+///   - handler: 获取到url的回调
 ///   - completionHandler: 全部获取完成
-func getURLs(options: Options = .any,
-             urlReceivedHandler handler: @escaping (URL?, Bool, Int, PhotoAsset.MediaType) -> Void,
-             completionHandler: @escaping ([URL]) -> Void)
+public func getURLs(options: Options = .any,
+                    urlReceivedHandler handler: @escaping (Result<PhotoAssetURLResponse, PhotoAssetError>, PhotoAsset, Int) -> Void,
+                    completionHandler: @escaping ([URL]) -> Void)
 ```
 
 #### Sample Code
@@ -588,24 +676,29 @@ func getURLs(options: Options = .any,
 ```swift
 func pickerController(_ pickerController: PhotoPickerController, 
                         didFinishSelection result: PickerResult) {
-    result.getURLs { (url, isNetwork, index, type) in
-        if let url = url {
-            switch type {
-            case .photo:
-                if isNetwork {
-                    // url 为网络图片地址
+    result.getURLs { result, photoAsset, index in
+        switch result {
+        case .success(let response):
+            if response.mediaType == .photo {
+                // 图片地址
+                if response.urlType == .network {
+                    // 网络地址
                 }else {
-                    // url 为本地图片地址
+                    // 本地地址
                 }
-            case .video:
-                if isNetwork {
-                    // url 为网络视频地址
+            }else {
+                // 视频地址
+                if response.urlType == .network {
+                    // 网络地址
                 }else {
-                    // url 为本地视频地址
+                    // 本地地址
                 }
             }
+        case .failure(let error):
+            // 获取失败
+            print(error)
         }
-    } completionHandler: { (urls) in
+    } completionHandler: { urls in
         // Your code
     }
 }
@@ -614,40 +707,20 @@ func pickerController(_ pickerController: PhotoPickerController,
 在`PhotoAsset`对象中，我们也提供了获取原始图片/视频的方法:
 
 ```swift
-/// 获取原始图片地址
-/// 网络图片获取方法 getNetworkImageURL
+/// 获取url
+///   - completion: result 
+func getAssetURL(completion: @escaping AssetURLCompletion)
+
+/// 获取图片url
+///   - completion: result
+func getImageURL(completion: @escaping AssetURLCompletion)
+
+/// 获取视频url
 /// - Parameters:
-///   - fileURL: 指定图片的本地地址
-///   - resultHandler: 获取结果
-func requestImageURL(toFile fileURL:URL? = nil,
-                     resultHandler: @escaping (URL?) -> Void)
-
-/// 获取原始视频地址，系统相册里的视频需要自行压缩
-/// 网络视频如果在本地有缓存则会返回本地地址，如果没有缓存则为ni
-/// - Parameters:
-///   - fileURL: 指定视频地址
-///   - exportPreset: 导出质量，不传则获取的是原始视频地址
-///   - resultHandler: 获取结果
-func requestVideoURL(toFile fileURL:URL? = nil,
-                     exportPreset: String? = nil,
-                     resultHandler: @escaping (URL?) -> Void)
-
-/// 获取网络图片的地址，编辑过就是本地地址，未编辑就是网络地址
-/// - Parameter resultHandler: 图片地址、是否为网络地址
-func getNetworkImageURL(resultHandler: @escaping (URL?, Bool) -> Void)
-
-/// 获取网络图片
-/// - Parameters:
-///   - filterEditor: 过滤编辑的数据
-///   - resultHandler: 获取结果
-func getNetworkImage(urlType: DonwloadURLType = .original,
-                     filterEditor: Bool = false,
-                     progressBlock: DownloadProgressBlock? = nil,
-                     resultHandler: @escaping (UIImage?) -> Void)
-
-/// 获取网络视频的地址，编辑过就是本地地址，未编辑就是网络地址
-/// - Parameter resultHandler: 视频地址、是否为网络地址
-func getNetworkVideoURL(resultHandler: @escaping (URL?, Bool) -> Void)
+///   - exportPreset: 导出质量
+///   - completion: result
+func getVideoURL(exportPreset: String? = nil,
+                 completion: @escaping AssetURLCompletion)
 ```
 
 #### Sample Code
@@ -655,54 +728,41 @@ func getNetworkVideoURL(resultHandler: @escaping (URL?, Bool) -> Void)
 ```swift
 func pickerController(_ pickerController: PhotoPickerController,
                         didFinishSelection result: PickerResult) {
-    guard let asset = result.photoAssets.first else { return }
-    switch asset.mediaType {
-    case .photo:
-        if asset.isNetworkAsset {
-            asset.getNetworkImageURL { url, isNetwork in
-                if let imageURL = url {
-                    // success
-                    if isNetwork {
-                        // networkURL
-                    }else {
-                        // localURL
-                    }
+    guard let photoAsset = result.photoAssets.first else { return }
+    photoAsset.getAssetURL { result in
+        switch result {
+        case .success(let response):
+            if response.mediaType == .photo {
+                // 图片地址
+                if response.urlType == .network {
+                    // 网络地址
                 }else {
-                    // failure
+                    // 本地地址
+                }
+            }else {
+                // 视频地址
+                if response.urlType == .network {
+                    // 网络地址
+                }else {
+                    // 本地地址
                 }
             }
-        }else {
-            asset.requestImageURL(toFile: nil) { url in
-                if let imageURL = url {
-                    // success
-                }else {
-                    // failure
-                }
-            }
-        }
-    case .video:
-        if asset.isNetworkAsset {
-            asset.getNetworkVideoURL { url, isNetwork in
-                if let videoURL = url {
-                    // success
-                    if isNetwork {
-                        // networkURL
-                    }else {
-                        // localURL
-                    }
-                }else {
-                    // failure
-                }
-            }
-        }else {
-            asset.requestVideoURL(toFile: nil, exportPreset: nil) { url in
-                if let videoURL = url {
-                    // success
-                }else {
-                    // failure
-                }
-            }
+        case .failure(let error):
+            // 获取失败
+            print(error)
         }
     }
 }
+```
+
+### 单独预览资源
+
+```swift
+let previewConfig = PhotoTools.getWXPickerConfig() 
+let previewController = PhotoPickerController(preview: previewConfig, 
+                                              currentIndex: 0, 
+                                              delegate: self)
+// 预览的资源数组
+previewController.selectedAssetArray = selectedAssets
+present(previewController, animated: true, completion: nil)
 ```
