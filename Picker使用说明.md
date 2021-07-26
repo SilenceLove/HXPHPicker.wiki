@@ -9,6 +9,7 @@
   - [选择逻辑](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E9%80%89%E6%8B%A9%E9%80%BB%E8%BE%91)
   - [替换相机](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E6%9B%BF%E6%8D%A2%E7%9B%B8%E6%9C%BA)
   - [替换编辑器](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E6%9B%BF%E6%8D%A2%E7%BC%96%E8%BE%91%E5%99%A8)
+  -  [配置照片编辑器贴纸标题数据](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E9%85%8D%E7%BD%AE%E7%85%A7%E7%89%87%E7%BC%96%E8%BE%91%E5%99%A8%E8%B4%B4%E7%BA%B8%E6%95%B0%E6%8D%AE)
   -  [配置照片编辑器贴纸数据](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E9%85%8D%E7%BD%AE%E7%85%A7%E7%89%87%E7%BC%96%E8%BE%91%E5%99%A8%E8%B4%B4%E7%BA%B8%E6%95%B0%E6%8D%AE)
   - [替换视频编辑器的配乐界面](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E6%9B%BF%E6%8D%A2%E8%A7%86%E9%A2%91%E7%BC%96%E8%BE%91%E5%99%A8%E7%9A%84%E9%85%8D%E4%B9%90%E7%95%8C%E9%9D%A2)
   - [配置视频编辑器的配乐列表数据](https://github.com/SilenceLove/HXPHPicker/wiki/Picker%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E#%E9%85%8D%E7%BD%AE%E8%A7%86%E9%A2%91%E7%BC%96%E8%BE%91%E5%99%A8%E7%9A%84%E9%85%8D%E4%B9%90%E5%88%97%E8%A1%A8%E6%95%B0%E6%8D%AE)
@@ -231,6 +232,28 @@ func pickerController(_ pickerController: PhotoPickerController,
                       didEditAsset photoAsset: PhotoAsset,
                       atIndex: Int) {
     // 自带的编辑器编辑完成后
+}
+```
+
+### 配置照片编辑器贴纸标题数据
+
+```swift
+
+    
+/// 照片编辑器加载贴图标题资源
+/// - Parameters:
+///   - pickerController: 对应的 PhotoPickerController
+///   - photoEditorViewController: 对应的 PhotoEditorViewController
+///   - loadTitleChartlet: 传入标题数组
+func pickerController(_ pickerController: PhotoPickerController,
+                      loadTitleChartlet photoEditorViewController: PhotoEditorViewController,
+                      response: @escaping EditorTitleChartletResponse) { 
+    #if canImport(Kingfisher)
+    // 获取默认的贴纸标题数据
+    let titles = PhotoTools.defaultTitleChartlet()
+    // 获取到标题数据之后回传给内部
+    response(titles)
+    #endif                      
 }
 ```
 
