@@ -813,3 +813,12 @@ let previewController = PhotoPickerController(preview: previewConfig,
 previewController.selectedAssetArray = selectedAssets
 present(previewController, animated: true, completion: nil)
 ```
+
+#### 预览视频时添加进度条
+
+```swfit
+// 单击界面时，不自动播放视频
+previewConfig.previewView.singleClickCellAutoPlayVideo = false
+// 更换为带进度条的cell
+previewConfig.previewView.customVideoCellClass = PreviewVideoControlViewCell.self
+```
