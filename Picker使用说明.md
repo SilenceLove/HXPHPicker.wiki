@@ -937,7 +937,7 @@ PhotoBrowser.show(
     transitionalImage: cell?.imageView.image
 ) {
     index in
-    // 转场过滤时起始/结束时 对应的 UIView
+    // 转场过渡时起始/结束时 对应的 UIView
     self.collectionView.cellForItem(
         at: IndexPath(
             item: index,
